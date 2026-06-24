@@ -13,6 +13,39 @@ ScreenshotFixer watches your Desktop, detects these mislabeled files by
 inspecting their **actual contents** (never the extension), and rewrites them as
 genuine PNG files in place.
 
+## Why this matters for Claude Code and AI agents
+
+This is especially relevant when you take screenshots to show something to
+**Claude Code** or other **AI coding agents and chat assistants**. As of this
+writing, these tools generally **do not accept HEIF/HEIC images** — their vision
+inputs are limited to widely-supported formats such as PNG, JPEG, GIF, and WebP.
+
+A screenshot that is secretly HEIF with a `.png` name will typically be
+**rejected or fail to upload**, even though it looks like a normal PNG in Finder.
+PNG, by contrast, is universally supported, lossless, and the safe default for
+sharing screenshots with an agent. ScreenshotFixer makes sure the files you drag
+into these tools are *actually* PNG, so they just work.
+
+### The usual `defaults` workaround isn't always enough
+
+The commonly recommended way to make macOS save screenshots as PNG is:
+
+```sh
+defaults write com.apple.screencapture type png
+killall SystemUIServer
+```
+
+In practice this setting is **not fully reliable for HDR captures**: screenshots
+can still be written as HEIF data while keeping the `.png` suffix, which
+reproduces exactly the mislabeled-file problem above. ScreenshotFixer exists to
+catch and correct those cases automatically, regardless of the `screencapture`
+setting.
+
+> Note: the exact conditions under which the `defaults` setting is bypassed are
+> not officially documented; the behavior described here is observed, not a
+> documented guarantee. The content-based detection in this app does not rely on
+> understanding *why* it happens — it only checks what the bytes actually are.
+
 ## How it works
 
 1. **Locate the Desktop** via `FileManager.url(for: .desktopDirectory, …)`, so it
