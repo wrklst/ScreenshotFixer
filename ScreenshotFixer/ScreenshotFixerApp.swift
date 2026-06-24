@@ -2,31 +2,29 @@
 //  ScreenshotFixerApp.swift
 //  ScreenshotFixer
 //
-//  Created by Tobias Michael Vielmetter-Diekmann on 24.06.26.
+//  Headless background agent that repairs HDR screenshots macOS saved as
+//  HEIF but named ".png". No window, no Dock icon, no menu bar item
+//  (LSUIElement = true in Info.plist).
 //
 
 import SwiftUI
-import SwiftData
+
+/// Shared identifiers used across the app (e.g. for unified logging).
+enum AppInfo {
+    /// Logger subsystem; matches the bundle identifier for easy Console filtering.
+    static let subsystem = Bundle.main.bundleIdentifier ?? "wrklst.ScreenshotFixer"
+}
 
 @main
 struct ScreenshotFixerApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    /// The delegate starts the watcher and registers the login item at launch.
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        // An empty Settings scene gives the app a valid Scene without ever
+        // presenting a window.
+        Settings {
+            EmptyView()
         }
-        .modelContainer(sharedModelContainer)
     }
 }
