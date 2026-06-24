@@ -16,15 +16,16 @@ genuine PNG files in place.
 ## Why this matters for Claude Code and AI agents
 
 This is especially relevant when you take screenshots to show something to
-**Claude Code** or other **AI coding agents and chat assistants**. As of this
-writing, these tools generally **do not accept HEIF/HEIC images** — their vision
-inputs are limited to widely-supported formats such as PNG, JPEG, GIF, and WebP.
+**Claude Code** or other **AI coding agents and chat assistants**. Many of these
+tools commonly accept widely-supported image formats (such as PNG) but may not
+accept HEIF/HEIC. Support varies between tools and changes over time, so it's
+worth checking what your specific tool accepts.
 
-A screenshot that is secretly HEIF with a `.png` name will typically be
-**rejected or fail to upload**, even though it looks like a normal PNG in Finder.
-PNG, by contrast, is universally supported, lossless, and the safe default for
-sharing screenshots with an agent. ScreenshotFixer makes sure the files you drag
-into these tools are *actually* PNG, so they just work.
+A screenshot that is secretly HEIF with a `.png` name can be **rejected or fail
+to upload** even though it looks like a normal PNG in Finder. PNG, by contrast,
+is broadly supported, lossless, and a safe default for sharing screenshots with
+an agent. ScreenshotFixer makes sure the files you drag into these tools are
+*actually* PNG, so they just work.
 
 ### The usual `defaults` workaround isn't always enough
 
